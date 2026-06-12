@@ -269,11 +269,18 @@ textarea {
     margin-bottom: 18px;
 }
 
+.account-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 30px;
+    align-items: start;
+    margin-top: 30px;
+}
+
 .dashboard-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 30px;
-    margin-top: 30px;
 }
 
 .dashboard-panel {
@@ -283,6 +290,35 @@ textarea {
     padding: 28px;
     box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
     overflow: hidden;
+}
+
+.delivery-notice-card {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+}
+
+.delivery-notice-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: grid;
+    gap: 12px;
+}
+
+.delivery-notice-item {
+    display: grid;
+    gap: 4px;
+    padding: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 18px;
+    background: rgba(248, 250, 252, 0.9);
+}
+
+.delivery-address,
+.delivery-status {
+    color: var(--text-muted);
+    font-size: 0.95rem;
 }
 
 .dashboard-panel .admin-table,
@@ -764,8 +800,13 @@ textarea {
 
     .product-grid,
     .dashboard-grid,
-    .admin-grid {
+    .admin-grid,
+    .account-layout {
         grid-template-columns: 1fr;
+    }
+
+    .delivery-notice-card {
+        position: static;
     }
 
     .account-panel-nav,

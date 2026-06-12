@@ -14,6 +14,20 @@ if (isset($_SESSION['user_id'])) {
 
 $stmt = $pdo->query("SELECT p.*, u.username as seller_name FROM products p JOIN users u ON p.seller_id = u.id LEFT JOIN transactions t ON p.id = t.product_id WHERE t.id IS NULL ORDER BY p.id DESC");
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+function shippingRateForPrice($price) {
+    $price = (float) $price;
+
+    if ($price < 100) {
+        return 15.00;
+    }
+
+    if ($price < 500) {
+        return 25.00;
+    }
+
+    return 35.00;
+}
 ?>
 
 <!DOCTYPE html>
@@ -68,6 +82,11 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <h3><?= htmlspecialchars($product['title']) ?></h3>
                     <p><?= htmlspecialchars($product['description']) ?></p>
                     <div class="price">R<?= htmlspecialchars($product['price']) ?></div>
+                    <?php
+                    $shipping = shippingRateForPrice($product['price']);
+                    $total = (float) $product['price'] + $shipping;
+                    ?>
+                    <div class="seller">Shipping: R<?= number_format($shipping, 2) ?> • Total: R<?= number_format($total, 2) ?></div>
                     <div class="seller">Listed by: <?= htmlspecialchars($product['seller_name']) ?></div>
                     
                     <?php if (isset($_SESSION['user_id'])): ?>
@@ -77,9 +96,10 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <form action="account.php" method="POST">
                                 <input type="hidden" name="product_id" value="<?= $product['id'] ?>">
                                 <input type="hidden" name="seller_id" value="<?= $product['seller_id'] ?>">
-                                <input type="hidden" name="amount" value="<?= $product['price'] ?>">
+                                <input type="hidden" name="amount" value="<?= number_format($total, 2, '.', '') ?>">
                                 <div class="form-group">
-                                    <input type="text" name="contextual_address" required placeholder="Delivery Landmark (e.g., Red gate)">
+                                    <label for="contextual_address">Address and Landmark</label>
+                                    <input type="text" id="contextual_address" name="contextual_address" required placeholder="Address and Landmark (e.g., Red gate)">
                                 </div>
                                 <button type="submit" name="buy_product" class="btn btn-success">Buy Securely</button>
                             </form>

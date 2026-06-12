@@ -1,4 +1,3 @@
--- Users table with RBAC and Identity Verification
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -8,7 +7,6 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Products table for the C2C marketplace
 CREATE TABLE products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     seller_id INT NOT NULL,
@@ -18,17 +16,24 @@ CREATE TABLE products (
     FOREIGN KEY (seller_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- Transactions table handling Internal Escrow and Contextual Addressing
 CREATE TABLE transactions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
     buyer_id INT NOT NULL,
     seller_id INT NOT NULL,
     amount DECIMAL(10, 2) NOT NULL,
-    contextual_address TEXT NOT NULL, -- e.g., "Blue gate next to the roadside stall"
+    contextual_address TEXT NOT NULL, 
     escrow_status ENUM('held', 'released', 'disputed') DEFAULT 'held',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (product_id) REFERENCES products(id),
     FOREIGN KEY (buyer_id) REFERENCES users(id),
     FOREIGN KEY (seller_id) REFERENCES users(id)
+);
+
+CREATE TABLE admin_pings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    username VARCHAR(50) NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

@@ -214,8 +214,9 @@ if (isset($_GET['view']) && in_array($_GET['view'], ['purchases', 'sales', 'list
             </div>
         <?php endif; ?>
 
-        <div class="dashboard-grid">
-            <div class="dashboard-panel" data-account-section="purchases">
+        <div class="account-layout">
+            <div class="dashboard-grid">
+                <div class="dashboard-panel" data-account-section="purchases">
                 <h2 class="section-title">My Purchases</h2>
                 <?php if (empty($my_purchases)): ?>
                     <p>You haven't bought anything yet.</p>
@@ -318,6 +319,25 @@ if (isset($_GET['view']) && in_array($_GET['view'], ['purchases', 'sales', 'list
                     </div>
                 <?php endif; ?>
             </div>
+            </div>
+
+            <aside class="delivery-notice-card form-container">
+                <h3>Delivery notices</h3>
+                <p class="muted-text">Quick reminders for recent sales and where to deliver each order.</p>
+                <?php if (empty($my_sales)): ?>
+                    <p>No delivery notices yet.</p>
+                <?php else: ?>
+                    <ul class="delivery-notice-list">
+                        <?php foreach (array_slice($my_sales, 0, 5) as $sale): ?>
+                            <li class="delivery-notice-item">
+                                <strong><?= htmlspecialchars($sale['buyer_name']) ?></strong> bought <?= htmlspecialchars($sale['title']) ?>.
+                                <span class="delivery-address">Deliver to: <?= htmlspecialchars($sale['contextual_address']) ?></span>
+                                <span class="delivery-status">Status: <?= htmlspecialchars(ucfirst($sale['escrow_status'])) ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            </aside>
         </div>
     </div>
 
